@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup & Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fefbfb;
+    }
+    .container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 95%;
+      padding: 10px;
+      background: #2fc034e4;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #f00707;
+    }
+    .toggle {
+      margin-top: 12px;
+      color: blue;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2 id="form-title">Signup</h2>
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="handleSubmit()">Signup</button>
+    <p class="toggle" onclick="toggleForm()">Already have an account? Login</p>
+  </div>
+
+  <script>
+    let isSignup = true;
+
+    function toggleForm() {
+      isSignup = !isSignup;
+      document.getElementById("form-title").innerText = isSignup ? "Signup" : "Login";
+      document.querySelector("button").innerText = isSignup ? "Signup" : "Login";
+      document.getElementByIds("name").style.display = isSignup ? "block" : "none";
+      document.querySelector(".toggle").innerText = isSignup
+        ? "Already have an account? Login"
+        : "Don't have an account? Signup";
+    }
+
+    function handleSubmit() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      if (isSignup) {
+        if (!name || !email || !password) {
+          alert("All fields required!");
+          return;
+        }
+        // Save user in localStorage
+        localStorage.setItem("user", JSON.stringify({ name, email, password }));
+        alert("Signup successful! Now login.");
+        toggleForm();
+      } else {
+        const user = JSON.parse(localStorage.getItem("user"));
+        if (user && user.email === email && user.password === password) {
+          alert("Login successful! Welcome " + user.name);
+        } else {
+          alert("Invalid email or password!");
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
